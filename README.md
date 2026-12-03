@@ -290,6 +290,9 @@ const noConsoleLog: Rule.RuleModule = {
             node,
             messageId: 'unexpected',
             fix(fixer) {
+              if (node.parent.type !== "ExpressionStatement") {
+               return null;
+            }
               return fixer.remove(node.parent)
             },
           })
